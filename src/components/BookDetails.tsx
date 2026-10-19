@@ -142,7 +142,7 @@ export default function BookDetails({
           type="file"
           hidden
           ref={fileInputRef}
-          accept=".jpg, .png, .jpeg, .webp, .gif"
+          accept=".jpg, .png, .jpeg, .webp, .gif, .avif"
           onChange={handleFileSend}
           disabled={!isEditable}
         ></input>
