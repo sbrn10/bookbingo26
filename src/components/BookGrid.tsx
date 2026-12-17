@@ -5,11 +5,13 @@ import { useContext } from "react";
 import BookDetails from "./BookDetails";
 import Modal from "./UI/Modal";
 import AddEmojiPicker from "./UI/AddEmojiPicker";
-import bookData from "../store/bookData.json";
+// import bookData from "../store/bookData.json";
 import { type BookType } from "../store/bingoContext";
 
 export default function BookGrid() {
   const ctx = useContext(bingoContext);
+
+  const bookData = [] as BookType[];
 
   const bookList: BookType[] = ctx.isEditable ? ctx.bookList : bookData;
 
@@ -21,11 +23,10 @@ export default function BookGrid() {
         </span>
         <div className={classes.buttons}>
           <button onClick={() => ctx.setIsEditable(true)}>Make Your Own</button>
-          <button onClick={() => ctx.setIsEditable(false)}>Mine</button>
+          {/* <button onClick={() => ctx.setIsEditable(false)}>Mine</button> */}
         </div>
         <h2>
-          <a href="https://2026-book-bingo.tumblr.com">@2026-book-bingo</a> from
-          @batmanisagatewaydrug
+          2027 Book Bingo from <a href="https://www.tumblr.com/book-bingo-is-a-gateway-drug">@book-bingo-is-a-gateway-drug</a>
         </h2>
         <div className={classes.grid}>
           {Array.from(Array(25)).map((_, index) => (
